@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Certificate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .certificate {
+            width: 900px;
+            height: 650px;
+            background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+            border: 12px solid #1e3a5f;
+            position: relative;
+            padding: 50px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+        }
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 2px solid #1e3a5f;
+            pointer-events: none;
+        }
+        .header { text-align: center; margin-bottom: 15px; }
+        .institution {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #1e3a5f;
+            letter-spacing: 4px;
+        }
+        .seal { font-size: 3.5rem; margin: 10px 0; }
+        .title {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            color: #1e3a5f;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin: 10px 0;
+        }
+        .subtitle {
+            color: #5a6c7d;
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            font-style: italic;
+        }
+        .divider {
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #1e3a5f, transparent);
+            margin: 20px auto;
+        }
+        .recipient-section { text-align: center; margin: 25px 0; }
+        .presented-to { font-size: 1.2rem; color: #5a6c7d; font-style: italic; }
+        .recipient-name {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: #1e3a5f;
+            margin: 15px 0;
+            position: relative;
+            display: inline-block;
+        }
+        .recipient-name::after {
+            content: '';
+            position: absolute;
+            bottom: -5px; left: 0; right: 0;
+            height: 2px;
+            background: #1e3a5f;
+        }
+        .description {
+            text-align: center;
+            font-size: 1.15rem;
+            color: #4a5568;
+            line-height: 1.9;
+            max-width: 650px;
+            margin: 25px auto;
+        }
+        .event-name { font-weight: 600; color: #1e3a5f; font-style: italic; }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 35px;
+            padding: 0 50px;
+        }
+        .date-section, .signature-section { text-align: center; }
+        .label { font-size: 0.9rem; color: #5a6c7d; margin-top: 8px; font-style: italic; }
+        .value {
+            font-weight: 600;
+            color: #1e3a5f;
+            font-size: 1.1rem;
+            border-top: 2px solid #1e3a5f;
+            padding-top: 10px;
+            min-width: 160px;
+        }
+        .certificate-id {
+            position: absolute;
+            bottom: 30px; left: 35px;
+            font-size: 0.8rem;
+            color: #7f8c9a;
+            font-family: monospace;
+        }
+        .qr-code {
+            position: absolute;
+            bottom: 30px; right: 35px;
+        }
+        .qr-code img {
+            width: 80px; height: 80px;
+            border: 2px solid #1e3a5f;
+            padding: 3px;
+            background: white;
+        }
+        .ribbon {
+            position: absolute;
+            top: -5px; left: 50%;
+            transform: translateX(-50%);
+            width: 60px; height: 70px;
+            background: #1e3a5f;
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+        }
+        .actions { text-align: center; margin-top: 30px; }
+        .btn {
+            padding: 12px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-download { background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%); color: #fff; }
+        .btn-download:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(30, 58, 95, 0.4); }
+        .btn-email { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+        .btn-verify { background: #4a5568; color: #fff; }
+        .btn-back { background: #718096; color: #fff; }
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; z-index: 1000; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; padding: 30px; border-radius: 15px; max-width: 400px; width: 90%; }
+        .modal-content h3 { margin-bottom: 20px; color: #1e3a5f; }
+        .modal-content input { width: 100%; padding: 12px; border: 2px solid #e5e7eb; border-radius: 8px; font-size: 1rem; margin-bottom: 15px; }
+        .modal-actions { display: flex; gap: 10px; }
+        .modal-actions button { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; }
+        .modal-actions .send-btn { background: #10b981; color: white; }
+        .modal-actions .cancel-btn { background: #e5e7eb; color: #333; }
+        .toast { position: fixed; bottom: 30px; right: 30px; padding: 15px 25px; border-radius: 8px; color: white; font-weight: 500; transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 1001; }
+        .toast.success { background: #10b981; }
+        .toast.error { background: #ef4444; }
+        .toast.show { transform: translateY(0); opacity: 1; }
+        @media print { body { background: white; } .actions, .modal, .toast { display: none; } }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="certificate" id="certificate">
+            <div class="ribbon"></div>
+            <div class="header">
+                <div class="institution">Academic Excellence</div>
+                <div class="seal">🎓</div>
+                <h1 class="title">Certificate</h1>
+                <p class="subtitle">of Academic Achievement</p>
+            </div>
+            <div class="divider"></div>
+            <div class="recipient-section">
+                <p class="presented-to">This is to certify that</p>
+                <h2 class="recipient-name"><%= recipientName %></h2>
+            </div>
+            <p class="description">
+                Has successfully demonstrated outstanding academic excellence and dedication in
+                <span class="event-name"><%= eventName %></span>, 
+                showing remarkable commitment to learning and intellectual growth.
+            </p>
+            <div class="footer">
+                <div class="date-section">
+                    <div class="value"><%= issuedDate %></div>
+                    <div class="label">Date Awarded</div>
+                </div>
+                <div class="signature-section">
+                    <div class="value"><%= issuedBy %></div>
+                    <div class="label">Dean / Principal</div>
+                </div>
+            </div>
+            <div class="certificate-id">Cert. No: <%= certificateId %></div>
+            <% if (qrCode) { %>
+            <div class="qr-code"><img src="<%= qrCode %>" alt="QR Code" title="Scan to verify"></div>
+            <% } %>
+        </div>
+        <div class="actions">
+            <button class="btn btn-download" onclick="downloadPDF()">📥 Download PDF</button>
+            <button class="btn btn-email" onclick="openEmailModal()">📧 Send via Email</button>
+            <a href="/verify/<%= certificateId %>" class="btn btn-verify">✓ Verify</a>
+            <a href="/" class="btn btn-back">← New Certificate</a>
+        </div>
+    </div>
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <h3>📧 Send Certificate via Email</h3>
+            <input type="email" id="emailInput" placeholder="Enter recipient's email" value="<%= typeof recipientEmail !== 'undefined' && recipientEmail ? recipientEmail : '' %>">
+            <div class="modal-actions">
+                <button class="cancel-btn" onclick="closeEmailModal()">Cancel</button>
+                <button class="send-btn" onclick="sendEmail()">Send Email</button>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        const certificateId = '<%= certificateId %>';
+        const recipientName = '<%= recipientName %>';
+        async function downloadPDF() {
+            const certificate = document.getElementById('certificate');
+            const canvas = await html2canvas(certificate, { scale: 2 });
+            const imgData = canvas.toDataURL('image/png');
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('landscape', 'mm', 'a4');
+            pdf.addImage(imgData, 'PNG', 0, 0, pdf.internal.pageSize.getWidth(), pdf.internal.pageSize.getHeight());
+            pdf.save(`certificate-${certificateId}.pdf`);
+        }
+        function openEmailModal() { document.getElementById('emailModal').classList.add('active'); }
+        function closeEmailModal() { document.getElementById('emailModal').classList.remove('active'); }
+        async function sendEmail() {
+            const email = document.getElementById('emailInput').value;
+            if (!email) { showToast('Please enter an email address', 'error'); return; }
+            try {
+                const response = await fetch('/email/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ certificateId, recipientEmail: email, recipientName })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showToast('✅ Email sent successfully!', 'success');
+                    closeEmailModal();
+                } else { showToast(data.error || 'Failed to send email', 'error'); }
+            } catch (error) { showToast('Error sending email', 'error'); }
+        }
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+        document.getElementById('emailModal').addEventListener('click', (e) => { if (e.target.id === 'emailModal') closeEmailModal(); });
+    </script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            width: 100%;
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+        .icon.valid { color: #10b981; }
+        .icon.invalid { color: #ef4444; }
+        .title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a2e;
+        }
+        .status {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        .status.valid {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status.invalid {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .details {
+            margin-top: 30px;
+        }
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        .detail-value {
+            color: #1a1a2e;
+            font-weight: 600;
+            text-align: right;
+        }
+        .template-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+        .template-badge.sports { background: #fef3c7; color: #92400e; }
+        .template-badge.academic { background: #dbeafe; color: #1e40af; }
+        .template-badge.achievement { background: #fce7f3; color: #9d174d; }
+        .template-badge.participation { background: #d1fae5; color: #065f46; }
+        
+        .search-section {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #e5e7eb;
+        }
+        .search-title {
+            font-size: 1rem;
+            color: #6b7280;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .search-form {
+            display: flex;
+            gap: 10px;
+        }
+        .search-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: monospace;
+            transition: border-color 0.3s;
+        }
+        .search-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+        }
+        .search-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #6b7280;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+        .back-link:hover {
+            color: #3b82f6;
+        }
+        .not-found {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .not-found p {
+            color: #6b7280;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <% if (certificate) { %>
+                <div class="header">
+                    <div class="icon valid">✓</div>
+                    <h1 class="title">Certificate Verified</h1>
+                    <span class="status valid">Authentic Certificate</span>
+                </div>
+                
+                <div class="details">
+                    <div class="detail-row">
+                        <span class="detail-label">Certificate ID</span>
+                        <span class="detail-value" style="font-family: monospace;"><%= certificate.certificateId %></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Recipient Name</span>
+                        <span class="detail-value"><%= certificate.recipientName %></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Event / Course</span>
+                        <span class="detail-value"><%= certificate.eventName %></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Certificate Type</span>
+                        <span class="detail-value">
+                            <span class="template-badge <%= certificate.template %>"><%= certificate.template %></span>
+                        </span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Issued By</span>
+                        <span class="detail-value"><%= certificate.issuedBy %></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Issue Date</span>
+                        <span class="detail-value"><%= new Date(certificate.issuedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+                    </div>
+                </div>
+            <% } else { %>
+                <div class="not-found">
+                    <div class="icon invalid">✗</div>
+                    <h1 class="title">Certificate Not Found</h1>
+                    <span class="status invalid">Invalid or Non-existent</span>
+                    <p>The certificate ID you entered does not exist in our database. Please check the ID and try again.</p>
+                </div>
+            <% } %>
+            
+            <div class="search-section">
+                <p class="search-title">Verify another certificate</p>
+                <form class="search-form" action="/verify" method="GET">
+                    <input type="text" name="id" class="search-input" placeholder="Enter Certificate ID" required>
+                    <button type="submit" class="search-btn">Verify</button>
+                </form>
+            </div>
+            
+            <a href="/" class="back-link">← Back to Certificate Generator</a>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+

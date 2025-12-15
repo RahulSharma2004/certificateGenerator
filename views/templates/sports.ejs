@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sports Certificate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .certificate {
+            width: 900px;
+            height: 650px;
+            background: linear-gradient(145deg, #fff9e6 0%, #fff 50%, #fff9e6 100%);
+            border: 8px solid #c9a227;
+            position: relative;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .certificate::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 3px solid #c9a227;
+            pointer-events: none;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .logo {
+            font-size: 2.5rem;
+            color: #c9a227;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .trophy {
+            font-size: 4rem;
+            margin: 10px 0;
+        }
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: #1a1a2e;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin: 15px 0;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1rem;
+            letter-spacing: 3px;
+        }
+        .recipient-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .presented-to {
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+        .recipient-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #c9a227;
+            border-bottom: 3px solid #c9a227;
+            display: inline-block;
+            padding: 0 30px 10px;
+        }
+        .description {
+            text-align: center;
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 25px auto;
+        }
+        .event-name {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 40px;
+            padding: 0 40px;
+        }
+        .date-section, .signature-section {
+            text-align: center;
+        }
+        .label {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 5px;
+        }
+        .value {
+            font-weight: 600;
+            color: #1a1a2e;
+            border-top: 2px solid #333;
+            padding-top: 8px;
+            min-width: 150px;
+        }
+        .certificate-id {
+            position: absolute;
+            bottom: 25px;
+            left: 30px;
+            font-size: 0.75rem;
+            color: #999;
+        }
+        .qr-code {
+            position: absolute;
+            bottom: 25px;
+            right: 30px;
+        }
+        .qr-code img {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #c9a227;
+            padding: 3px;
+            background: white;
+        }
+        .corner-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border: 3px solid #c9a227;
+        }
+        .corner-decoration.top-left {
+            top: 30px;
+            left: 30px;
+            border-right: none;
+            border-bottom: none;
+        }
+        .corner-decoration.top-right {
+            top: 30px;
+            right: 30px;
+            border-left: none;
+            border-bottom: none;
+        }
+        .corner-decoration.bottom-left {
+            bottom: 30px;
+            left: 30px;
+            border-right: none;
+            border-top: none;
+        }
+        .corner-decoration.bottom-right {
+            bottom: 30px;
+            right: 30px;
+            border-left: none;
+            border-top: none;
+        }
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 12px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-download {
+            background: linear-gradient(135deg, #c9a227 0%, #e8c547 100%);
+            color: #1a1a2e;
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(201, 162, 39, 0.4);
+        }
+        .btn-email {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #fff;
+        }
+        .btn-email:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.4);
+        }
+        .btn-verify {
+            background: #1a1a2e;
+            color: #fff;
+        }
+        .btn-verify:hover {
+            background: #16213e;
+        }
+        .btn-back {
+            background: #6c757d;
+            color: #fff;
+        }
+        /* Email Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal.active {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+        }
+        .modal-content h3 {
+            margin-bottom: 20px;
+            color: #1a1a2e;
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        .modal-content input:focus {
+            outline: none;
+            border-color: #10b981;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .modal-actions button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .modal-actions .send-btn {
+            background: #10b981;
+            color: white;
+        }
+        .modal-actions .cancel-btn {
+            background: #e5e7eb;
+            color: #333;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+        .toast.success { background: #10b981; }
+        .toast.error { background: #ef4444; }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        @media print {
+            body {
+                background: white;
+            }
+            .actions, .modal, .toast {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div class="certificate" id="certificate">
+            <div class="corner-decoration top-left"></div>
+            <div class="corner-decoration top-right"></div>
+            <div class="corner-decoration bottom-left"></div>
+            <div class="corner-decoration bottom-right"></div>
+            
+            <div class="header">
+                <div class="logo">SportifyUnited</div>
+                <div class="trophy">🏆</div>
+                <h1 class="title">Certificate</h1>
+                <p class="subtitle">OF EXCELLENCE IN SPORTS</p>
+            </div>
+            
+            <div class="recipient-section">
+                <p class="presented-to">This certificate is proudly presented to</p>
+                <h2 class="recipient-name"><%= recipientName %></h2>
+            </div>
+            
+            <p class="description">
+                For demonstrating exceptional skill, dedication, and sportsmanship as a valued member of 
+                <span class="event-name"><%= eventName %></span> during the competitive season.
+            </p>
+            
+            <div class="footer">
+                <div class="date-section">
+                    <div class="value"><%= issuedDate %></div>
+                    <div class="label">Date of Issue</div>
+                </div>
+                <div class="signature-section">
+                    <div class="value"><%= issuedBy %></div>
+                    <div class="label">Authorized Signature</div>
+                </div>
+            </div>
+            
+            <div class="certificate-id">Certificate ID: <%= certificateId %></div>
+            
+            <% if (qrCode) { %>
+            <div class="qr-code">
+                <img src="<%= qrCode %>" alt="QR Code" title="Scan to verify">
+            </div>
+            <% } %>
+        </div>
+        
+        <div class="actions">
+            <button class="btn btn-download" onclick="downloadPDF()">📥 Download PDF</button>
+            <button class="btn btn-email" onclick="openEmailModal()">📧 Send via Email</button>
+            <a href="/verify/<%= certificateId %>" class="btn btn-verify">✓ Verify Certificate</a>
+            <a href="/" class="btn btn-back">← Generate New</a>
+        </div>
+    </div>
+
+    <!-- Email Modal -->
+    <div class="modal" id="emailModal">
+        <div class="modal-content">
+            <h3>📧 Send Certificate via Email</h3>
+            <input type="email" id="emailInput" placeholder="Enter recipient's email" value="<%= typeof recipientEmail !== 'undefined' && recipientEmail ? recipientEmail : '' %>">
+            <div class="modal-actions">
+                <button class="cancel-btn" onclick="closeEmailModal()">Cancel</button>
+                <button class="send-btn" onclick="sendEmail()">Send Email</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        const certificateId = '<%= certificateId %>';
+        const recipientName = '<%= recipientName %>';
+
+        async function downloadPDF() {
+            const certificate = document.getElementById('certificate');
+            const canvas = await html2canvas(certificate, { scale: 2 });
+            const imgData = canvas.toDataURL('image/png');
+            
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('landscape', 'mm', 'a4');
+            const pdfWidth = pdf.internal.pageSize.getWidth();
+            const pdfHeight = pdf.internal.pageSize.getHeight();
+            
+            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+            pdf.save(`certificate-${certificateId}.pdf`);
+        }
+
+        function openEmailModal() {
+            document.getElementById('emailModal').classList.add('active');
+        }
+
+        function closeEmailModal() {
+            document.getElementById('emailModal').classList.remove('active');
+        }
+
+        async function sendEmail() {
+            const email = document.getElementById('emailInput').value;
+            if (!email) {
+                showToast('Please enter an email address', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/email/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        certificateId,
+                        recipientEmail: email,
+                        recipientName
+                    })
+                });
+
+                const data = await response.json();
+                if (data.success) {
+                    showToast('✅ Email sent successfully!', 'success');
+                    closeEmailModal();
+                } else {
+                    showToast(data.error || 'Failed to send email', 'error');
+                }
+            } catch (error) {
+                showToast('Error sending email', 'error');
+            }
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Close modal on outside click
+        document.getElementById('emailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'emailModal') closeEmailModal();
+        });
+    </script>
+</body>
+</html>
